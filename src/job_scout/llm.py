@@ -40,6 +40,10 @@ def get_chat_model(model: str, temperature: float = 0.0) -> BaseChatModel:
     """Return a cached chat model for a LangChain provider string (e.g. ``openai:gpt-4o-mini``)."""
     if model.startswith("openai:"):
         _export_openai_key()
+    elif model.startswith("groq:"):
+        key = get_settings().groq_api_key
+        if key:
+            return init_chat_model(model, temperature=temperature, api_key=key)
     return init_chat_model(model, temperature=temperature)
 
 
