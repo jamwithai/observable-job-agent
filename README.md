@@ -62,6 +62,7 @@ make app                # http://localhost:7860
 **Keys, honestly:**
 - Tests, job sources (Remotive + offline cache), and the fabrication validator run with **no keys at all**.
 - The agent steps (profile extraction, ranking, tailoring) need **one LLM key**: `OPENAI_API_KEY`, or free via `SCOUT_MODEL=groq:...` (free tier) or `ollama:...` (local).
+- For Groq, run `uv sync --all-groups --extra groq` and set `GROQ_API_KEY` in `.env`. Use a `groq:` model for both `SCOUT_MODEL` and `SCOUT_TAILOR_MODEL` to run without an OpenAI key.
 - Opik tracing has its own free key: [`docs/opik_setup.md`](docs/opik_setup.md).
 - The voice console is optional and needs an ElevenLabs key. Everything else works without it.
 
